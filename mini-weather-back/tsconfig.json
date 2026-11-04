@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    /* Project */
+    "target": "ES2022",                      // Modern Node.js (v18+)
+    "module": "NodeNext",                    // Use ES Modules (import/export)
+    "moduleResolution": "NodeNext",          // Resolves .js extensions in imports
+    "rootDir": "./src",                      // Where your source code lives
+    "outDir": "./dist",                      // Where compiled JS goes
+
+    /* Type Checking */
+    "strict": true,                          // Enables all strict checks
+    "noImplicitAny": true,                   // Prevent 'any' type implicitly
+    "strictNullChecks": true,                // Handle null/undefined safely
+    "esModuleInterop": true,                 // Allows default imports from CommonJS
+    "skipLibCheck": true,                    // Speeds up compilation
+    "forceConsistentCasingInFileNames": true,
+
+    /* Decorators & Metadata (if needed for class-validator, etc.) */
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+
+    /* Output */
+    "sourceMap": true,                       // For debugging
+    "declaration": true,                     // Generate .d.ts files (optional)
+    "declarationMap": true,                  // (optional)
+
+    /* Resolve JSON */
+    "resolveJsonModule": true
+  },
+  "include": ["src/**/*.ts"],                // Which files to compile
+  "exclude": ["node_modules", "dist", "tests"]
+}
