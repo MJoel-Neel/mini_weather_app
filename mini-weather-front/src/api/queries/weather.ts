@@ -6,11 +6,11 @@ export type WeatherData  = FetchWeatherError | FetchWeatherData;
 
 
 export default async function findWeather(country: string) : Promise<WeatherData>{
-    const baseUrl = import.meta.env.WEATHER_FETCHING_API_URL || 'http://localhost:3000';
-    const url = new URL(String((baseUrl + '/weather')));
+    const baseUrl = import.meta.env.VITE_WEATHER_API_URL || 'http://localhost:3000';
+    const url = new URL('/weather', baseUrl);
     url.searchParams.append('q', country)
 
-    const response = await fetch(String(url))
+    const response = await fetch(url.toString())
     if (!response.ok) {
         return await response.json() as FetchWeatherError
     };
