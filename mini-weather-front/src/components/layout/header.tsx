@@ -3,14 +3,13 @@ import { useEffect, useState } from "react";
 import { Search, Sun, Moon, Home, CalendarDays, Clock } from 'lucide-react';
 import MenuDropdown from "./menuDropdown";
 import type { NavLinksSchema } from "@/types/header.type";
-import { useIsday, useSetTheme, useTheme, useToggle } from "@/store/selectors/useWeatherStore.selector";
+import { useSetTheme, useTheme, useToggle } from "@/store/selectors/useWeatherStore.selector";
 import { Kbd, KbdGroup } from "@/components/ui/kbd"
 import { Logo } from "./logo";
 
 export default function Header() {
     const theme = useTheme()
     const setTheme = useSetTheme()
-    const isDay = useIsday()
     const [isDark, setIsDark] = useState<boolean>(() => {
         return theme === 'dark' ? true : false
     });

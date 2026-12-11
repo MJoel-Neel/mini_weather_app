@@ -1,8 +1,3 @@
-interface AQI {
-
-}
-
-export default function AQI (aqi : AQI) {
-    
+export default function AQI () {
     return ''
 }
