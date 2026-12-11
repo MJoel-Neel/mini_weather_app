@@ -1,4 +1,3 @@
-import { FastifyReply, FastifyRequest } from "fastify";
 import { FullWeatherResponse, WeatherFeature, WeatherQuery } from "../types/getWeather.type.js";
 import { searchLocation } from "./getCountryService.js";
 import { logger } from "../utils/logger.js";

@@ -1,32 +1,27 @@
 {
   "compilerOptions": {
-    /* Project */
-    "target": "ES2022",                      // Modern Node.js (v18+)
-    "module": "NodeNext",                    // Use ES Modules (import/export)
-    "moduleResolution": "NodeNext",          // Resolves .js extensions in imports
-    "rootDir": "./src",                      // Where your source code lives
-    "outDir": "./dist",                      // Where compiled JS goes
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "rootDir": "./src",
+    "outDir": "./dist",
 
-    /* Type Checking */
-    "strict": true,                          // Enables all strict checks
-    "noImplicitAny": true,                   // Prevent 'any' type implicitly
-    "strictNullChecks": true,                // Handle null/undefined safely
-    "esModuleInterop": true,                 // Allows default imports from CommonJS
-    "skipLibCheck": true,                    // Speeds up compilation
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
 
-    /* Decorators & Metadata (if needed for class-validator, etc.) */
-    "experimentalDecorators": true,
-    "emitDecoratorMetadata": true,
+    "resolveJsonModule": true,
 
-    /* Output */
-    "sourceMap": true,                       // For debugging
-    "declaration": true,                     // Generate .d.ts files (optional)
-    "declarationMap": true,                  // (optional)
+    "sourceMap": true,
+    "declaration": false,
+    "declarationMap": false,
 
-    /* Resolve JSON */
-    "resolveJsonModule": true
+    "types": ["node"]
   },
-  "include": ["src/**/*.ts"],                // Which files to compile
+  "include": ["src/**/*.ts"],
   "exclude": ["node_modules", "dist", "tests"]
 }
