@@ -2,7 +2,7 @@
 import { FastifyRequest, FastifyReply } from 'fastify';
 import { searchLocation } from '../services/getCountryService.js';
 import { logger } from '../utils/logger.js';
-import type { GeoFeature, GeoQuery } from '../types/getCountry.type.js';
+import type { GeoQuery } from '../types/getCountry.type.js';
 
 
 /**

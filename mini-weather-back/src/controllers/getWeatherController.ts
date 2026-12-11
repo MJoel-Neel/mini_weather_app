@@ -2,7 +2,7 @@
 import { FastifyRequest, FastifyReply } from 'fastify';
 import { fetchWeather } from '../services/getWeatherService.js';
 import { logger } from '../utils/logger.js';
-import type { FullWeatherResponse, WeatherQuery } from '../types/getWeather.type.js';
+import type { WeatherQuery } from '../types/getWeather.type.js';
 
 
 /**
