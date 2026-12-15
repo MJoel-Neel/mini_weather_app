@@ -1,13 +1,55 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mini weather front</title>
+    <title>Mini Weather — météo en direct et prévisions à 7 jours</title>
+    <meta name="description" content="Consultez la météo actuelle, les prévisions heure par heure et sur 7 jours, la qualité de l’air et les alertes de pluie pour n’importe quelle ville." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#6c4fd6" />
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
+
+    <!-- Favicons PROVISOIRES (voir docs/CONFIGURATION.md pour les remplacer) -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mini Weather" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:title" content="Mini Weather — météo en direct et prévisions à 7 jours" />
+    <meta property="og:description" content="Météo actuelle, prévisions heure par heure et sur 7 jours, qualité de l’air et alertes de pluie." />
+    <meta property="og:image" content="%VITE_SITE_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo Mini Weather : un soleil derrière un nuage" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mini Weather — météo en direct et prévisions à 7 jours" />
+    <meta name="twitter:description" content="Météo actuelle, prévisions heure par heure et sur 7 jours, qualité de l’air et alertes de pluie." />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Mini Weather",
+        "url": "%VITE_SITE_URL%/",
+        "description": "Application web de météo : conditions actuelles, prévisions horaires et sur 7 jours, qualité de l’air.",
+        "applicationCategory": "WeatherApplication",
+        "operatingSystem": "Any",
+        "inLanguage": ["fr", "en"],
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>Mini Weather nécessite JavaScript pour afficher la météo. / Mini Weather requires JavaScript to display the weather.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

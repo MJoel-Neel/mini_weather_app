@@ -1,115 +1,100 @@
-# 🌤️ MINI WEATHER
+# MiniWeatherApp
 
-A full-stack, highly detailed weather dashboard. Built with a modern React (TypeScript) frontend and a Node.js backend, it provides real-time atmospheric conditions, hourly forecasts, and a clean, responsive dark-mode interface.
+Application web de météo : conditions actuelles, prévisions heure par heure et sur 7 jours, qualité de l'air et alertes de pluie imminente, pour n'importe quelle ville du monde. Interface en français (par défaut) et en anglais.
 
-![MINI WEATHER Screenshot](YOUR_IMAGE_LINK_HERE)
+- **Frontend** : React + Vite, déployé sur Vercel (`mini-weather-front/`).
+- **Backend** : Cloudflare Worker qui sert d'intermédiaire et de cache devant [Open-Meteo](https://open-meteo.com/) (`mini-weather-back/`).
+- **Types partagés** : `shared/api.ts`.
 
-## ✨ Features
+> Les favicons et l'image de partage (`og-image.png`) fournis sont **provisoires** : voir [docs/CONFIGURATION.md](docs/CONFIGURATION.md#remplacer-les-favicons-provisoires).
 
-- **Comprehensive Current Conditions:** Get a quick summary of the current temperature, location, and weather description.
-- **Detailed Metrics Grid:** In-depth data including:
-  - Relative Humidity & Apparent Temperature
-  - Precipitation, Rain, Showers, and Snowfall
-  - Pressure (MSL & Surface) & Cloud Cover
-  - Wind Speed, Direction, and Gusts
-  - UV Index, Visibility, and Dew Point
-- **Hourly Forecast:** Scrollable timeline showing weather conditions for the next 24 hours.
-- **Modern UI/UX:** Clean dark mode design, smooth transitions, and a search bar with keyboard shortcut support (`⌘/Ctrl + K`).
-- **Monorepo Architecture:** Clean separation of concerns with dedicated frontend and backend directories.
+## Fonctionnalités
 
-## 🛠️ Tech Stack
+- Recherche de lieux (villes, régions, pays) avec saisie différée, raccourci `Ctrl/⌘ + K`, noms localisés (« Algérie », « Alger »).
+- Géolocalisation de l'appareil (« Utiliser ma position »), favoris et recherches récentes.
+- Météo actuelle, graphique 24 h (SVG), prévisions horaires et sur 7 jours, détails (vent, pression, visibilité…).
+- Soleil (lever, coucher, durée du jour), indice UV, qualité de l'air (indice européen).
+- Alertes indicatives dont **pluie imminente** (dans l'heure) et conseils du jour.
+- Unités °C/°F, km/h/mph, format 12 h/24 h ; thème clair/sombre/système ; français/anglais.
+- Liens partageables (`?p=lat,lon&n=nom`), application installable (PWA) et lecture hors-ligne de la dernière météo consultée.
+- Cache serveur avec reprise sur la dernière valeur connue quand Open-Meteo est indisponible ou limite le débit.
 
-**Frontend:**
-- [React](https://reactjs.org/) (Vite)
-- [TypeScript](https://www.typescriptlang.org/)
-- Tailwind CSS *(assumed based on UI)*
-- React Router *(for navigation like `/weather/today`)*
+## Technologies
 
-**Backend:**
-- [Node.js](https://nodejs.org/)
-- [Express](https://expressjs.com/) *(typical for this setup)*
-- TypeScript
+| Partie | Outils |
+| --- | --- |
+| Frontend | React 19, Vite, TypeScript, Tailwind CSS 4, TanStack Query, Zustand, React Router, Vitest |
+| Backend | Cloudflare Workers (sans framework), TypeScript, Wrangler, Vitest |
+| Données | Open-Meteo (prévisions, géocodage, qualité de l'air) |
 
-**Data Source:**
-- *[OpenWeatherMap]* for accurate meteorological data.
+## Prérequis
 
-## 📁 Project Structure
+- [Node.js](https://nodejs.org/) 22 (LTS) et npm 10 ou plus récent.
+- Pour déployer : un compte Cloudflare (gratuit) et un compte Vercel — voir [docs/GUIDE_CLOUDFLARE.md](docs/GUIDE_CLOUDFLARE.md).
 
-This project is organized as a monorepo:
-
-```text
-mini-weather/
-├── mini-weather-back/      # Node.js/Express backend API
-│   ├── src/
-│   ├── .env                # Backend environment variables
-│   └── package.json
-│
-├── mini-weather-front/     # React/Vite frontend
-│   ├── src/
-│   │   ├── api/            # API fetching logic
-│   │   ├── components/     # Reusable UI components
-│   │   ├── hooks/          # Custom React hooks
-│   │   ├── pages/          # Route pages (Home, Today, etc.)
-│   │   ├── store/          # State management
-│   │   └── types/          # TypeScript interfaces
-│   ├── .env                # Frontend environment variables
-│   └── vite.config.ts
-└── README.md
-```
-
-## 🚀 Getting Started
-
-Follow these steps to run the project locally. You will need to run both the backend and frontend servers.
-
-### Prerequisites
-Make sure you have [Node.js](https://nodejs.org/) installed on your machine.
-
-### 1. Setup the Backend
+## Installation
 
 ```bash
-cd mini-weather-back
-npm install
+git clone https://github.com/MJoel-Neel/mini_weather_app.git
+cd mini_weather_app
+
+cd mini-weather-back && npm install && cd ..
+cd mini-weather-front && npm install && cd ..
 ```
 
-Create a `.env` file in the `mini-weather-back` directory and add your API keys (if required by your weather provider):
-```env
-PORT=5000
-WEATHER_API_KEY=your_api_key_here
-```
+## Configuration
 
-Start the backend server:
-```bash
-npm run dev
-```
-
-### 2. Setup the Frontend
-
-Open a new terminal window:
+Aucun secret n'est requis pour démarrer en local.
 
 ```bash
-cd mini-weather-front
-npm install
+# Frontend (facultatif en local : l'API locale http://localhost:8787 est utilisée par défaut)
+cp mini-weather-front/.env.example mini-weather-front/.env
+
+# Backend (facultatif : uniquement pour une clé Open-Meteo payante)
+cp mini-weather-back/.dev.vars.example mini-weather-back/.dev.vars
 ```
 
-Create a `.env` file in the `mini-weather-front` directory:
-```env
-VITE_API_URL=http://localhost:5000/api
-```
+Toutes les variables sont décrites dans [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 
-Start the frontend development server:
+## Lancer en développement
+
+Dans deux terminaux :
+
 ```bash
-npm run dev
+cd mini-weather-back  && npm run dev   # API sur http://localhost:8787
+cd mini-weather-front && npm run dev   # site sur http://localhost:5173
 ```
 
-3. Open your browser and visit `http://localhost:5173`
+> Le développement local appelle les vrais services Open-Meteo : une connexion Internet est nécessaire.
 
-## 📄 License
+## Commandes
 
-This project is licensed under the MIT License.
+| Dossier | Commande | Rôle |
+| --- | --- | --- |
+| `mini-weather-back` | `npm run dev` | Worker en local (Wrangler) |
+| | `npm run typecheck` | Vérification des types |
+| | `npm test` | Tests unitaires et d'API (Vitest) |
+| | `npm run build` | Compilation à blanc (`wrangler deploy --dry-run`) |
+| | `npm run deploy` | Déploiement sur Cloudflare |
+| `mini-weather-front` | `npm run dev` | Serveur de développement Vite |
+| | `npm run lint` | ESLint |
+| | `npm test` | Tests unitaires (Vitest) |
+| | `npm run build` | Types + génération `robots.txt`/`sitemap.xml` + build de production (`dist/`) |
+| | `npm run preview` | Prévisualiser le build |
 
-## 👤 Author
+## Déploiement
 
-**Your Name**
-- GitHub: [@MJoel-Neel](https://github.com/MJoel-Neel)
-- LinkedIn: [Marie-joel Allohan](https://linkedin.com/in/joel-allohan)
-```
+1. **API** sur Cloudflare Workers, puis 2. **site** sur Vercel : suivre pas à pas [docs/GUIDE_CLOUDFLARE.md](docs/GUIDE_CLOUDFLARE.md).
+   Le site a besoin de la variable `VITE_API_URL` (adresse du Worker), et le Worker de `ALLOWED_ORIGINS` (adresse du site).
+
+## Documentation
+
+- [Guide d'utilisation](docs/GUIDE_UTILISATION.md)
+- [Description du projet](docs/DESCRIPTION_PROJET.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Configuration](docs/CONFIGURATION.md)
+- [Guide Cloudflare et déploiement](docs/GUIDE_CLOUDFLARE.md)
+
+## Données et licences
+
+Données météo : [Open-Meteo.com](https://open-meteo.com/) sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (attribution affichée dans le pied de page). L'offre gratuite d'Open-Meteo est réservée à un usage non commercial.

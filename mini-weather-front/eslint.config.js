@@ -15,6 +15,10 @@ export default defineConfig([
       reactHooks.configs.flat.recommended,
       reactRefresh.configs.vite,
     ],
+    rules: {
+      // buttonVariants (shadcn) est volontairement exporté avec le composant Button
+      'react-refresh/only-export-components': ['error', { allowConstantExport: true, allowExportNames: ['buttonVariants'] }],
+    },
     languageOptions: {
       globals: globals.browser,
     },

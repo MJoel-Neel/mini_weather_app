@@ -1,0 +1,5 @@
+# Copiez ce fichier en .dev.vars pour le développement local (wrangler dev).
+# Ne commitez jamais .dev.vars.
+
+# Optionnel : clé d'API Open-Meteo payante (utilise customer-api.open-meteo.com).
+# OPEN_METEO_API_KEY=

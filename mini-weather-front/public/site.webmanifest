@@ -1,0 +1,16 @@
+{
+  "name": "Mini Weather",
+  "short_name": "Mini Weather",
+  "description": "Météo en direct, prévisions heure par heure et sur 7 jours.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f8ff",
+  "theme_color": "#6c4fd6",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

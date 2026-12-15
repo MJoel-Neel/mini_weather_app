@@ -1,12 +1,12 @@
-import { useIsday } from "@/store/selectors/useWeatherStore.selector";
+import { useIsDark } from "@/hooks/useIsDark";
 
 export function Logo() {
-    const isDay = useIsday()
-    return <div title="Mini Weather App">
+    const isDay = !useIsDark()
+    return <div aria-hidden="true">
         {
             isDay ?
         <div>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" width="50px" height="50px">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" width="50" height="30">
                 <defs>
                     <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                         <stop offset="0%" stopColor="#EFF6FF" />
@@ -112,7 +112,7 @@ export function Logo() {
         </div>
         :
         <div>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" width="50px" height="50px">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" width="50" height="30">
                 <defs>
                     <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
                         <feDropShadow dx="0" dy="2" stdDeviation="2" floodColor="#000" floodOpacity="0.3" />
