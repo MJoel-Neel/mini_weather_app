@@ -41,7 +41,11 @@ Les icônes livrées (un soleil derrière un nuage sur fond violet) sont **provi
 | `icon-192.png`, `icon-512.png` | 192 et 512 px (déclarés dans `site.webmanifest`) |
 | `og-image.png` | 1200 × 630 (image de partage) |
 
-Mettez aussi à jour `theme_color` / `background_color` dans `site.webmanifest` et `<meta name="theme-color">` dans `index.html` si votre palette change. Le logo affiché dans l'en-tête est un composant (`src/components/layout/logo.tsx`), distinct du favicon.
+Mettez aussi à jour `theme_color` / `background_color` dans `site.webmanifest` et `<meta name="theme-color">` dans `index.html` si votre palette change. Le favicon (`favicon.svg`) est aussi affiché à côté du nom dans l'en-tête : en le remplaçant, le logo du site se met à jour.
+
+## Thème et couleurs
+
+Les couleurs sont des variables CSS dans `mini-weather-front/src/index.css` (`:root` pour le clair, `.dark` pour le sombre), au format shadcn/ui. Le thème est celui de « Clean Slate » de [tweakcn](https://tweakcn.com/) : blanc légèrement bleuté et accent indigo. Valeurs reconstituées à la main : pour obtenir le thème exact, ouvrez-le dans tweakcn, copiez le CSS généré et collez-le à la place des blocs `:root` et `.dark`. Le bouton soleil/lune de l'en-tête bascule entre clair et sombre ; le choix « Système » se règle dans les réglages.
 
 ## Fonds et icônes météo
 

@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { airQualityQuery } from '@/api/queries';
+import { SectionCard } from './SectionCard';
 import { useI18n } from '@/hooks/useI18n';
 import { useWeather } from '@/hooks/useWeather';
 import { AQI_COLORS, aqiLevel } from '@/lib/aqi';
@@ -16,10 +17,9 @@ export function AirQualityCard() {
 
   if (q.isError || value == null || !cur) {
     return (
-      <section className="rounded-lg bg-card p-4 shadow">
-        <h2 className="mb-2 font-semibold">{t('aqi.title')}</h2>
+      <SectionCard title={t('aqi.title')}>
         <p className="text-muted-foreground">{t('aqi.unavailable')}</p>
-      </section>
+      </SectionCard>
     );
   }
   const level = aqiLevel(value);
@@ -27,10 +27,9 @@ export function AirQualityCard() {
     [t('aqi.pm25'), cur.pm2_5], [t('aqi.pm10'), cur.pm10], [t('aqi.no2'), cur.nitrogen_dioxide], [t('aqi.o3'), cur.ozone], [t('aqi.so2'), cur.sulphur_dioxide],
   ];
   return (
-    <section className="rounded-lg bg-card p-4 shadow">
-      <h2 className="mb-2 font-semibold">{t('aqi.title')}</h2>
+    <SectionCard title={t('aqi.title')}>
       <p className="flex items-end gap-2">
-        <span className="text-4xl font-bold" style={{ color: AQI_COLORS[level] }}>{Math.round(value)}</span>
+        <span className="text-4xl font-semibold tabular-nums" style={{ color: AQI_COLORS[level] }}>{Math.round(value)}</span>
         <span className="pb-1 font-medium">{t(`aqi.${level}`)}</span>
       </p>
       <p className="text-xs text-muted-foreground">{t('aqi.index')}</p>
@@ -38,10 +37,10 @@ export function AirQualityCard() {
         {rows.filter(([, v]) => v != null).map(([label, v]) => (
           <div key={label} className="flex justify-between gap-2">
             <dt className="text-muted-foreground">{label}</dt>
-            <dd className="font-medium">{Math.round(v as number)} µg/m³</dd>
+            <dd className="font-medium tabular-nums">{Math.round(v as number)} µg/m³</dd>
           </div>
         ))}
       </dl>
-    </section>
+    </SectionCard>
   );
 }

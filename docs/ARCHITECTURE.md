@@ -69,7 +69,7 @@ Dans `mini-weather-front/src/` :
 | `store/` | `useAppStore` (lieu, favoris, récents, préférences ; persistance `mini-weather-app-storage` version 2 avec migration de l'ancienne ville texte), `useUiStore` (ouverture des fenêtres, non persisté) |
 | `lib/` | Fonctions pures testées : `time`, `units`, `alerts`, `advice`, `aqi`, `sun`, `chart`, `place`, `i18n`, `weatherAssets` |
 | `hooks/` | Contexte météo, heure locale du lieu, thème, géolocalisation, métadonnées de page, synchronisation lieu ↔ URL |
-| `components/` | `layout/` (en-tête, pied, coque), `search/`, `settings/`, `weather/` (cartes), `ui/` (primitives) |
+| `components/` | `layout/` (en-tête, pied, coque), `search/`, `settings/`, `weather/` (cartes, dont `SectionCard`, graphique interactif), `ui/` (primitives : bouton, fenêtre `<dialog>`, `ScrollRow` à fondus et flèche de défilement) |
 | `pages/` | Aperçu, Aujourd'hui, Heure par heure, 7 jours, 404 (chargées à la demande) |
 
 Points de conception :

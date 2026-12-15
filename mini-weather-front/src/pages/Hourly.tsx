@@ -7,6 +7,7 @@ import { UvCard } from '@/components/weather/UvCard';
 import { usePageMeta } from '@/components/weather/pageMeta';
 import { useI18n } from '@/hooks/useI18n';
 import { useWeather } from '@/hooks/useWeather';
+import { ScrollRow } from '@/components/ui/scroll-row';
 import { dateOf, formatDayMonth, formatWeekday, hoursOfDayIndices } from '@/lib/time';
 
 function HourlyContent() {
@@ -28,19 +29,19 @@ function HourlyContent() {
 
   return (
     <>
-      <div role="group" aria-label={t('hourly.dayPicker')} className="mb-4 flex gap-2 overflow-x-auto pb-1">
+      <ScrollRow label={t('hourly.dayPicker')} className="mb-4 gap-2 py-1">
         {days.map((d) => (
           <button
             key={d}
             type="button"
             onClick={() => select(d)}
             aria-pressed={d === day}
-            className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium shadow-sm transition-colors ${d === day ? 'bg-primary text-primary-foreground' : 'bg-card hover:bg-secondary'}`}
+            className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium shadow-sm transition-colors ${d === day ? 'bg-primary text-primary-foreground' : 'bg-card hover:bg-accent'}`}
           >
             <span className="capitalize">{d === today ? t('daily.today') : formatWeekday(d, lang)}</span> {formatDayMonth(d, lang)}
           </button>
         ))}
-      </div>
+      </ScrollRow>
       {idx.length === 0 ? (
         <p className="text-muted-foreground">{t('hourly.none')}</p>
       ) : (

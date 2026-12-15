@@ -21,6 +21,10 @@ Ce guide décrit ce que l'on peut faire dans l'application, telle que livrée.
 
 Toutes les heures sont celles **du lieu affiché**, pas celles de votre appareil.
 
+**Graphique des 24 prochaines heures** : survolez-le (souris), glissez le doigt dessus (écran tactile) ou utilisez les flèches du clavier (`Début`/`Fin` pour les extrémités) pour lire la température, la probabilité de pluie et le vent de chaque heure. Au repos, c'est l'heure actuelle qui est affichée.
+
+**Rangées défilantes** (heures, jours) : la barre de défilement est masquée ; un fondu et une petite flèche sur le bord indiquent qu'il y a une suite (cliquez-la pour avancer, ou faites glisser/défiler).
+
 ## Alertes et conseils
 
 - **Pluie imminente** : affichée quand les prévisions par quart d'heure annoncent de la pluie dans l'heure qui vient alors qu'il ne pleut pas encore.
@@ -30,7 +34,7 @@ Toutes les heures sont celles **du lieu affiché**, pas celles de votre appareil
 
 ## Réglages (engrenage)
 
-Langue (français par défaut, anglais), thème (système, clair, sombre), température (°C/°F), vitesse du vent (km/h/mph), format de l'heure (24 h/12 h). Les choix sont conservés dans le navigateur.
+Langue (français par défaut, anglais), thème (système, clair, sombre — un bouton soleil/lune dans l'en-tête bascule aussi entre clair et sombre), température (°C/°F), vitesse du vent (km/h/mph), format de l'heure (24 h/12 h). Les choix sont conservés dans le navigateur.
 
 ## Hors-ligne et installation
 

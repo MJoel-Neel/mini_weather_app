@@ -1,8 +1,9 @@
 import { Link, NavLink, useLocation } from 'react-router';
-import { CalendarDays, Clock, Home, Search, Settings, Sun } from 'lucide-react';
+import { CalendarDays, Clock, Home, Moon, Search, Settings, Sun } from 'lucide-react';
 import { Kbd } from '@/components/ui/kbd';
-import { Logo } from './logo';
 import { useI18n } from '@/hooks/useI18n';
+import { useIsDark } from '@/hooks/useIsDark';
+import { useAppStore } from '@/store/useAppStore';
 import { useUiStore } from '@/store/useUiStore';
 import type { MessageKey } from '@/lib/i18n';
 
@@ -18,6 +19,8 @@ export function Header() {
   const { search } = useLocation();
   const setSearchOpen = useUiStore((s) => s.setSearchOpen);
   const setSettingsOpen = useUiStore((s) => s.setSettingsOpen);
+  const setTheme = useAppStore((s) => s.setTheme);
+  const isDark = useIsDark();
 
   const link = ({ isActive }: { isActive: boolean }) =>
     `flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition-colors hover:text-primary ${
@@ -26,10 +29,10 @@ export function Header() {
 
   return (
     <header className="fixed top-3 z-50 w-full">
-      <div className="mx-auto flex w-[94%] max-w-250 items-center justify-between gap-2 rounded-full bg-card/80 px-4 py-1.5 shadow-sm backdrop-blur-2xl">
+      <div className="mx-auto flex w-[94%] max-w-250 items-center justify-between gap-2 rounded-full bg-card/80 px-4 py-1.5 shadow-md backdrop-blur-2xl">
         <Link to={{ pathname: '/', search }} className="flex items-center gap-2 rounded-full font-bold" aria-label={t('app.name')}>
-          <Logo />
-          <span className="hidden text-base sm:inline">{t('app.name')}</span>
+          <img src="/favicon.svg" alt="" width={28} height={28} className="size-7 rounded-lg" />
+          <span className="text-base tracking-tight">{t('app.name')}</span>
         </Link>
 
         <nav aria-label={t('nav.label')} className="hidden items-center gap-1 md:flex">
@@ -50,6 +53,15 @@ export function Header() {
           >
             <Search strokeWidth={1.5} size={18} aria-hidden="true" />
             <Kbd className="hidden lg:inline-flex">{t('search.shortcut')}</Kbd>
+          </button>
+          <button
+            type="button"
+            onClick={() => setTheme(isDark ? 'light' : 'dark')}
+            aria-label={isDark ? t('theme.toLight') : t('theme.toDark')}
+            title={isDark ? t('theme.toLight') : t('theme.toDark')}
+            className="rounded-full p-2 transition-colors hover:bg-secondary"
+          >
+            {isDark ? <Sun strokeWidth={1.5} size={18} aria-hidden="true" /> : <Moon strokeWidth={1.5} size={18} aria-hidden="true" />}
           </button>
           <button
             type="button"

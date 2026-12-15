@@ -12,7 +12,7 @@ Application web de météo : conditions actuelles, prévisions heure par heure e
 
 - Recherche de lieux (villes, régions, pays) avec saisie différée, raccourci `Ctrl/⌘ + K`, noms localisés (« Algérie », « Alger »).
 - Géolocalisation de l'appareil (« Utiliser ma position »), favoris et recherches récentes.
-- Météo actuelle, graphique 24 h (SVG), prévisions horaires et sur 7 jours, détails (vent, pression, visibilité…).
+- Météo actuelle, graphique 24 h interactif (SVG : survol, toucher, clavier), prévisions horaires et sur 7 jours, détails (vent, pression, visibilité…).
 - Soleil (lever, coucher, durée du jour), indice UV, qualité de l'air (indice européen).
 - Alertes indicatives dont **pluie imminente** (dans l'heure) et conseils du jour.
 - Unités °C/°F, km/h/mph, format 12 h/24 h ; thème clair/sombre/système ; français/anglais.

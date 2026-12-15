@@ -7,9 +7,9 @@ import { windDirectionKey, formatMm } from '@/lib/units';
 
 function Item({ icon, label, value }: { icon: ReactNode; label: string; value: ReactNode }) {
   return (
-    <div className="rounded-lg bg-card p-3 shadow">
-      <div className="mb-1 flex items-center gap-1.5 text-xs text-muted-foreground">{icon}{label}</div>
-      <div className="text-lg font-semibold tracking-wide">{value}</div>
+    <div className="rounded-2xl bg-card p-4 shadow-sm">
+      <div className="mb-2 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">{icon}{label}</div>
+      <div className="text-xl font-semibold tabular-nums">{value}</div>
     </div>
   );
 }
@@ -19,10 +19,10 @@ export function DetailsGrid() {
   const { temp, speed } = useFormat();
   const { forecast } = useWeather();
   const c = forecast.current;
-  const ic = { size: 14, strokeWidth: 1.5, 'aria-hidden': true } as const;
+  const ic = { size: 14, strokeWidth: 1.75, 'aria-hidden': true } as const;
   return (
     <section aria-label={t('details.title')}>
-      <h2 className="mb-2 font-semibold">{t('details.title')}</h2>
+      <h2 className="mb-3 px-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('details.title')}</h2>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Item icon={<Droplets {...ic} />} label={t('details.humidity')} value={`${Math.round(c.relative_humidity_2m)} %`} />
         <Item icon={<Wind {...ic} />} label={t('details.wind')} value={<>{speed(c.wind_speed_10m)} <span className="text-xs font-normal text-muted-foreground">{t(`dir.${windDirectionKey(c.wind_direction_10m)}`)}</span></>} />

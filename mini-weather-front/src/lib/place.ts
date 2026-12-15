@@ -59,3 +59,18 @@ export function placeToSearch(place: Place | null): string {
   if (place.country) params.set('c', place.country);
   return `?${params.toString()}`;
 }
+
+const PLACE_PARAMS = ['p', 'n', 'r', 'c'];
+
+/**
+ * Remplace uniquement les paramètres du lieu dans une chaîne de requête et conserve les
+ * autres (ex. `d` = jour choisi sur la page « Heure par heure »).
+ */
+export function mergePlaceSearch(currentSearch: string, place: Place | null): string {
+  const params = new URLSearchParams(currentSearch);
+  PLACE_PARAMS.forEach((k) => params.delete(k));
+  const placeParams = new URLSearchParams(placeToSearch(place));
+  placeParams.forEach((v, k) => params.set(k, v));
+  const out = params.toString();
+  return out ? `?${out}` : '';
+}

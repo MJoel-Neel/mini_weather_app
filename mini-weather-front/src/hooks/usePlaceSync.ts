@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { useAppStore } from '@/store/useAppStore';
-import { placeFromSearch, placeToSearch } from '@/lib/place';
+import { mergePlaceSearch, placeFromSearch } from '@/lib/place';
 import { useQueryClient } from '@tanstack/react-query';
 import { geocodeQuery } from '@/api/queries';
 
@@ -33,8 +33,8 @@ export function usePlaceSync() {
   // 2) store → URL
   useEffect(() => {
     if (readUrl.current) return;
-    const wanted = placeToSearch(place);
-    if (wanted !== location.search && (place || location.search)) {
+    const wanted = mergePlaceSearch(location.search, place);
+    if (wanted !== location.search) {
       navigate({ pathname: location.pathname, search: wanted }, { replace: true });
     }
   }, [place, location.pathname, location.search, navigate]);

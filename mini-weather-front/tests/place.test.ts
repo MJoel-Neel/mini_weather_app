@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { placeFromSearch, placeSubtitle, placeToSearch, placeTitle } from '@/lib/place';
+import { mergePlaceSearch, placeFromSearch, placeSubtitle, placeToSearch, placeTitle } from '@/lib/place';
 
 describe('lieu et URL', () => {
   it('lit un lieu depuis l\'URL', () => {
@@ -24,5 +24,18 @@ describe('lieu et URL', () => {
   it('construit titre et sous-titre', () => {
     expect(placeTitle({ id: 'g', name: '', latitude: 1, longitude: 2, isGeolocated: true }, 'Ma position')).toBe('Ma position');
     expect(placeSubtitle({ id: 'a', name: 'Alger', admin1: 'Alger', country: 'Algérie', latitude: 1, longitude: 2 })).toBe('Algérie');
+  });
+
+  it('conserve le jour choisi (?d=) quand on resynchronise le lieu', () => {
+    const place = { id: 'x', name: 'Alger', latitude: 36.73, longitude: 3.08 };
+    const once = mergePlaceSearch('?d=2026-12-18', place);
+    expect(new URLSearchParams(once).get('d')).toBe('2026-12-18');
+    expect(new URLSearchParams(once).get('p')).toBe('36.73,3.08');
+    expect(mergePlaceSearch(once, place)).toBe(once); // idempotent : pas de boucle de navigation
+  });
+  it('garde ?d= pour un lieu géolocalisé et retire les paramètres du lieu', () => {
+    const geo = { id: 'geo:1,2', name: '', latitude: 1, longitude: 2, isGeolocated: true };
+    expect(mergePlaceSearch('?p=1,2&n=Test&d=2026-12-18', geo)).toBe('?d=2026-12-18');
+    expect(mergePlaceSearch('?p=1,2&n=Test', null)).toBe('');
   });
 });

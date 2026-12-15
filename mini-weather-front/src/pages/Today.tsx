@@ -12,6 +12,8 @@ import { useI18n } from '@/hooks/useI18n';
 import { useWeather } from '@/hooks/useWeather';
 import { HourCard } from '@/components/weather/HourCard';
 import { dateOf, hoursOfDayIndices } from '@/lib/time';
+import { ScrollRow } from '@/components/ui/scroll-row';
+import { SectionCard } from '@/components/weather/SectionCard';
 
 function RestOfDay() {
   const { t } = useI18n();
@@ -20,12 +22,11 @@ function RestOfDay() {
   const idx = hoursOfDayIndices(forecast.hourly.time, dateOf(nowLocal)).filter((i) => forecast.hourly.time[i] >= hourStart);
   if (idx.length === 0) return null;
   return (
-    <section aria-label={t('today.rest')}>
-      <h2 className="mb-2 font-semibold">{t('today.rest')}</h2>
-      <ul className="flex gap-2 overflow-x-auto pb-2">
+    <SectionCard title={t('today.rest')}>
+      <ScrollRow as="ul" label={t('today.rest')} className="gap-2 py-1">
         {idx.map((i, n) => <HourCard key={forecast.hourly.time[i]} index={i} isNow={n === 0} />)}
-      </ul>
-    </section>
+      </ScrollRow>
+    </SectionCard>
   );
 }
 

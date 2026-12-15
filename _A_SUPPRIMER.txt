@@ -1,0 +1,2 @@
+Fichier à supprimer de votre projet (remplacé par le favicon dans l en-tête) :
+mini-weather-front/src/components/layout/logo.tsx

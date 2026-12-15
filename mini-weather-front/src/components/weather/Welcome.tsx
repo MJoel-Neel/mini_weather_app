@@ -40,7 +40,7 @@ export function Welcome() {
             <button
               type="button"
               onClick={() => setPlace(p)}
-              className="rounded-full bg-card px-4 py-2 font-medium shadow-sm transition-colors hover:bg-secondary hover:text-primary"
+              className="rounded-full bg-card px-4 py-2 font-medium shadow-sm transition-colors hover:bg-accent hover:text-primary"
             >
               {p.name}
             </button>
