@@ -80,7 +80,7 @@ export function HourlyChart() {
         <WeatherIcon code={hourly.weathercode[src]} isDay={hourly.is_day[src]} className="size-10" tile />
         <div className="min-w-0">
           <p className="flex items-baseline gap-2">
-            <span className="text-3xl font-semibold tracking-tight tabular-nums">{temp(hourly.temperature_2m[src])}</span>
+            <span className="text-3xl font-semibold tracking-tight">{temp(hourly.temperature_2m[src])}</span>
             <span className="text-sm text-muted-foreground">{active === 0 ? t('hourly.now') : clock(hourly.time[src])}</span>
           </p>
           <p className="flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground">

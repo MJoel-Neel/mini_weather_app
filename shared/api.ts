@@ -145,3 +145,11 @@ export interface AirQualityData {
   };
   current_units: Record<string, string>;
 }
+
+/** Résultat du géocodage inverse (nom du lieu pour des coordonnées). */
+export interface ReverseGeocodeData {
+  name: string;
+  admin1?: string;
+  country?: string;
+  countryCode?: string;
+}

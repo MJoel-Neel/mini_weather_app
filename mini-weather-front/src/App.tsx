@@ -1,8 +1,14 @@
-import { RouterProvider } from 'react-router'
-import { weatherRoute } from "./routes"
+import { QueryClientProvider } from '@tanstack/react-query';
+import { RouterProvider } from 'react-router';
+import { queryClient } from '@/api/queryClient';
+import { weatherRoute } from '@/routes';
 
-function App() {
-  return <RouterProvider router={weatherRoute} /> 
+export function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <RouterProvider router={weatherRoute} />
+    </QueryClientProvider>
+  );
 }
 
-export default App
+export default App;

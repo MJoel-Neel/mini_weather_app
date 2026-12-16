@@ -97,4 +97,4 @@ cd mini-weather-front && npm run dev   # site sur http://localhost:5173
 
 ## Données et licences
 
-Données météo : [Open-Meteo.com](https://open-meteo.com/) sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (attribution affichée dans le pied de page). L'offre gratuite d'Open-Meteo est réservée à un usage non commercial.
+Données météo : [Open-Meteo.com](https://open-meteo.com/) ; noms de lieux d'une position GPS : © contributeurs [OpenStreetMap](https://www.openstreetmap.org/copyright) (Nominatim). Open-Meteo est sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (attribution affichée dans le pied de page). L'offre gratuite d'Open-Meteo est réservée à un usage non commercial.

@@ -20,7 +20,7 @@ Pour un test local : `cp mini-weather-front/.env.example mini-weather-front/.env
 | `ALLOWED_ORIGINS` | Variable | `wrangler.jsonc` → `vars` | Origines autorisées à appeler l'API, séparées par des virgules. Un `/` final est ignoré. Le joker `*` est accepté dans le nom d'hôte (`https://mini-*.vercel.app`), sans traverser les points. |
 | `OPEN_METEO_API_KEY` | **Secret** (facultatif) | `npx wrangler secret put OPEN_METEO_API_KEY` ; en local `.dev.vars` | Clé d'une offre Open-Meteo payante. Quand elle est présente, le Worker utilise les adresses `customer-api.open-meteo.com`, `customer-geocoding-api.open-meteo.com` et `customer-air-quality-api.open-meteo.com` avec `apikey`. Non vérifié avec un vrai compte. |
 | `RATE_LIMITER` | Binding | `wrangler.jsonc` → `ratelimits` | Limite par IP : 60 requêtes / 60 s. Supprimez le bloc pour désactiver. |
-| `FORECAST_API_URL`, `GEOCODING_API_URL`, `AIR_QUALITY_API_URL` | Variables (tests) | — | Remplacent les adresses d'Open-Meteo. Utilisées par les tests ; inutiles en production. |
+| `FORECAST_API_URL`, `GEOCODING_API_URL`, `AIR_QUALITY_API_URL`, `REVERSE_API_URL` | Variables (tests) | — | Remplacent les adresses d'Open-Meteo. Utilisées par les tests ; inutiles en production. |
 
 Valeur par défaut d'`ALLOWED_ORIGINS` dans le dépôt : `https://mjminiweatherapp.vercel.app`, `http://localhost:5173`, `http://localhost:4173`. **Si votre site a une autre adresse, modifiez-la puis redéployez le Worker**, sinon le navigateur bloquera les appels.
 

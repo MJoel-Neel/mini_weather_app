@@ -10,6 +10,7 @@ import { AirQualityCard } from '@/components/weather/AirQualityCard';
 import { SunCard } from '@/components/weather/SunCard';
 import { UvCard } from '@/components/weather/UvCard';
 import { DetailsGrid } from '@/components/weather/DetailsGrid';
+import { PlaceInfoCard } from '@/components/weather/PlaceInfoCard';
 import { usePageMeta } from '@/components/weather/pageMeta';
 
 export default function Home() {
@@ -30,6 +31,7 @@ export default function Home() {
           <UvCard />
         </div>
         <DetailsGrid />
+        <PlaceInfoCard />
       </div>
     </WeatherGate>
   );

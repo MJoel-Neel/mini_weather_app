@@ -2,6 +2,7 @@ import type {
   AirQualityData,
   ForecastData,
   Place,
+  ReverseGeocodeData,
 } from '../../shared/api';
 import { HttpError } from './errors';
 import type { Env } from './types';
@@ -57,19 +58,23 @@ function withKey(url: URL, env: Env): URL {
 }
 
 /** Appelle un fournisseur avec délai maximal et traduit les échecs en HttpError. */
-export async function fetchJson(url: URL): Promise<unknown> {
+export async function fetchJson(url: URL, userAgent = 'MiniWeatherApp/2.0'): Promise<unknown> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   let response: Response;
   try {
     response = await fetch(url.toString(), {
       signal: controller.signal,
-      headers: { Accept: 'application/json', 'User-Agent': 'MiniWeatherApp/2.0' },
+      headers: { Accept: 'application/json', 'User-Agent': userAgent },
     });
   } catch (error) {
     if (error instanceof Error && error.name === 'AbortError') {
       throw new HttpError(504, 'upstream_timeout', 'The weather provider did not answer in time');
     }
+    console.warn(JSON.stringify({
+      level: 'warn', event: 'upstream_unreachable', host: url.host,
+      error: error instanceof Error ? error.message.slice(0, 200) : 'unknown',
+    }));
     throw new HttpError(502, 'upstream_unavailable', 'The weather provider is unreachable');
   } finally {
     clearTimeout(timer);
@@ -91,7 +96,7 @@ export async function fetchJson(url: URL): Promise<unknown> {
     );
   }
   if (!response.ok) {
-    console.warn(JSON.stringify({ level: 'warn', event: 'upstream_error', status: response.status }));
+    console.warn(JSON.stringify({ level: 'warn', event: 'upstream_error', host: url.host, status: response.status }));
     throw new HttpError(502, 'upstream_unavailable', 'The weather provider returned an error');
   }
   try {
@@ -195,4 +200,52 @@ export async function fetchPlaces(
     });
   }
   return places;
+}
+
+const REVERSE_USER_AGENT = 'MiniWeatherApp/2.0 (+https://github.com/MJoel-Neel/mini_weather_app)';
+
+interface ReverseAddress {
+  city?: string;
+  town?: string;
+  village?: string;
+  municipality?: string;
+  hamlet?: string;
+  suburb?: string;
+  county?: string;
+  state?: string;
+  region?: string;
+  country?: string;
+  country_code?: string;
+}
+
+/**
+ * Géocodage inverse via Nominatim (OpenStreetMap). Open-Meteo n'en propose pas.
+ * La politique d'usage de Nominatim impose un User-Agent identifiant et un cache :
+ * les appels passent par le cache du Worker (coordonnées arrondies à 2 décimales).
+ * Renvoie null si aucun lieu n'est connu à ces coordonnées (océan, désert…).
+ */
+export async function fetchReverse(env: Env, lat: number, lon: number, lang: string): Promise<ReverseGeocodeData | null> {
+  const url = new URL(env.REVERSE_API_URL ?? 'https://nominatim.openstreetmap.org/reverse');
+  url.searchParams.set('format', 'jsonv2');
+  url.searchParams.set('lat', String(lat));
+  url.searchParams.set('lon', String(lon));
+  url.searchParams.set('zoom', '10');
+  url.searchParams.set('addressdetails', '1');
+  url.searchParams.set('accept-language', lang);
+
+  const data = await fetchJson(url, REVERSE_USER_AGENT);
+  if (!isRecord(data)) {
+    throw new HttpError(502, 'upstream_unavailable', 'The reverse geocoding provider returned unexpected data');
+  }
+  if (!isRecord(data.address)) return null; // {"error":"Unable to geocode"}
+  const a = data.address as ReverseAddress;
+  const name = a.city ?? a.town ?? a.village ?? a.municipality ?? a.hamlet ?? a.suburb ?? a.county;
+  if (!name) return null;
+  const admin1 = a.state ?? a.region;
+  return {
+    name,
+    ...(admin1 && admin1 !== name ? { admin1 } : {}),
+    ...(a.country ? { country: a.country } : {}),
+    ...(a.country_code ? { countryCode: a.country_code.toUpperCase() } : {}),
+  };
 }

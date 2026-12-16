@@ -1,6 +1,6 @@
 import { keepPreviousData, queryOptions } from '@tanstack/react-query';
 import type { Place } from '@shared/api';
-import { fetchAirQuality, fetchForecast, fetchPlaces } from './client';
+import { fetchAirQuality, fetchForecast, fetchPlaces, fetchReverse } from './client';
 
 const r2 = (n: number) => Math.round(n * 100) / 100;
 
@@ -25,4 +25,13 @@ export const geocodeQuery = (q: string, lang: string) =>
     enabled: q.trim().length >= 2,
     staleTime: 60 * 60 * 1000,
     placeholderData: keepPreviousData,
+  });
+
+export const reverseQuery = (place: Pick<Place, 'latitude' | 'longitude'>, lang: string, enabled: boolean) =>
+  queryOptions({
+    queryKey: ['reverse', lang, r2(place.latitude), r2(place.longitude)] as const,
+    queryFn: ({ signal }) => fetchReverse(place, lang, signal),
+    enabled,
+    staleTime: 24 * 60 * 60 * 1000,
+    retry: false,
   });

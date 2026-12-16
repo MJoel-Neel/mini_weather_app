@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link2, RefreshCw, Star } from 'lucide-react';
+import { Link2, LocateFixed, RefreshCw, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/hooks/useI18n';
 import { useFormat } from '@/hooks/useFormat';
@@ -38,7 +38,10 @@ export function PlaceHeader({ heading }: { heading?: string }) {
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           <h1 className="truncate text-2xl font-bold tracking-tight">{heading ?? placeTitle(place, t('place.myPosition'))}</h1>
-          <p className="truncate text-muted-foreground">{heading ? placeTitle(place, t('place.myPosition')) : placeSubtitle(place)}</p>
+          <p className="flex items-center gap-1.5 truncate text-muted-foreground">
+            {place.isGeolocated && place.name && !heading && <LocateFixed size={14} aria-label={t('place.myPosition')} className="shrink-0 text-primary" />}
+            <span className="truncate">{heading ? placeTitle(place, t('place.myPosition')) : placeSubtitle(place)}</span>
+          </p>
         </div>
         <div className="flex items-center gap-1">
           <Button variant="ghost" size="icon" onClick={() => toggleFavorite(place)} aria-pressed={isFav} aria-label={isFav ? t('place.removeFavorite') : t('place.addFavorite')} title={isFav ? t('place.removeFavorite') : t('place.addFavorite')}>

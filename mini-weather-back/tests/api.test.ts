@@ -168,6 +168,47 @@ describe('/api/geocode', () => {
   });
 });
 
+describe('/api/reverse', () => {
+  const nominatim = {
+    address: { town: 'Montreuil', county: 'Seine-Saint-Denis', state: 'Île-de-France', country: 'France', country_code: 'fr' },
+  };
+
+  it('renvoie la ville, la région et le pays avec un User-Agent identifiant', async () => {
+    const fetchMock = stubFetch(() => jsonResponse(nominatim));
+    const res = await handle(api('/api/reverse?lat=48.8567&lon=2.4412&lang=fr'), { ...baseEnv, REVERSE_API_URL: 'https://rev.test/reverse' });
+    const body = await res.json() as { data: Record<string, string> };
+    expect(res.status).toBe(200);
+    expect(body.data).toEqual({ name: 'Montreuil', admin1: 'Île-de-France', country: 'France', countryCode: 'FR' });
+
+    const url = new URL(fetchMock.mock.calls[0][0] as string);
+    expect(url.searchParams.get('lat')).toBe('48.86');
+    expect(url.searchParams.get('accept-language')).toBe('fr');
+    const headers = (fetchMock.mock.calls[0][1] as RequestInit).headers as Record<string, string>;
+    expect(headers['User-Agent']).toContain('MiniWeatherApp');
+    expect(headers['User-Agent']).toContain('github.com');
+  });
+
+  it('met la réponse en cache', async () => {
+    const fetchMock = stubFetch(() => jsonResponse(nominatim));
+    await handle(api('/api/reverse?lat=1&lon=1'), baseEnv);
+    await handle(api('/api/reverse?lat=1.001&lon=1.002'), baseEnv);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('renvoie 404 quand aucun lieu n\'est connu (océan) et ne le met pas en cache', async () => {
+    const fetchMock = stubFetch(() => jsonResponse({ error: 'Unable to geocode' }));
+    const res = await handle(api('/api/reverse?lat=0&lon=-30'), baseEnv);
+    expect(res.status).toBe(404);
+    await handle(api('/api/reverse?lat=0&lon=-30'), baseEnv);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('valide les paramètres', async () => {
+    expect((await handle(api('/api/reverse?lat=abc&lon=1'), baseEnv)).status).toBe(400);
+    expect((await handle(api('/api/reverse?lat=1&lon=1&lang=francais'), baseEnv)).status).toBe(400);
+  });
+});
+
 describe('/api/air-quality', () => {
   it('relaie la qualité de l\'air', async () => {
     stubFetch(() => jsonResponse({ latitude: 1, longitude: 2, timezone: 'UTC', current: { european_aqi: 22 }, current_units: {} }));

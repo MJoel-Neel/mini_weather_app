@@ -1,4 +1,4 @@
-import type { AirQualityData, ApiResponse, ErrorCode, ForecastData, Place } from '@shared/api';
+import type { AirQualityData, ApiResponse, ErrorCode, ForecastData, Place, ReverseGeocodeData } from '@shared/api';
 
 export type ClientErrorCode = ErrorCode | 'network' | 'config' | 'unknown';
 
@@ -69,3 +69,6 @@ export const fetchAirQuality = (p: { latitude: number; longitude: number }, sign
 
 export const fetchPlaces = (q: string, lang: string, signal?: AbortSignal) =>
   request<Place[]>('/api/geocode', { q, lang }, signal);
+
+export const fetchReverse = (p: { latitude: number; longitude: number }, lang: string, signal?: AbortSignal) =>
+  request<ReverseGeocodeData>('/api/reverse', { lat: p.latitude, lon: p.longitude, lang }, signal);

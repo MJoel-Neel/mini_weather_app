@@ -7,7 +7,7 @@ const page = (loader: () => Promise<{ default: React.ComponentType }>) => ({
   lazy: async () => ({ Component: (await loader()).default }),
 });
 
-export const router = createBrowserRouter([
+export const weatherRoute = createBrowserRouter([
   {
     element: <AppShell />,
     // Affiché pendant le chargement initial des pages à la demande.

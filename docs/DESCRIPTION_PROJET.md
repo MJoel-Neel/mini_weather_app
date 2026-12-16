@@ -24,13 +24,14 @@ L'offre gratuite d'Open-Meteo limite le nombre d'appels **par adresse IP**. Depu
 ## Données
 
 - Prévisions, géocodage, qualité de l'air : [Open-Meteo](https://open-meteo.com/) (CC BY 4.0, usage non commercial pour l'offre gratuite).
-- Les lieux viennent du géocodage Open-Meteo (GeoNames). Les noms sont demandés dans la langue de l'interface, ce qui corrige l'ancien affichage « ⵍⵣⵣⴰⵢⴻⵔ الجزائر » pour l'Algérie.
+- **Position GPS** : Open-Meteo ne fait pas de géocodage inverse. Pour afficher le nom de la ville, de la région et du pays d'une position GPS, le Worker interroge [Nominatim](https://nominatim.openstreetmap.org/) (OpenStreetMap, données © contributeurs OpenStreetMap, licence ODbL) avec un User-Agent identifiant et un cache de 7 jours ; les coordonnées (arrondies à 2 décimales) sont donc transmises à ce service. Sans résultat (océan, désert…), la position reste « Ma position ».
+- Les lieux recherchés viennent du géocodage Open-Meteo (GeoNames). Les noms sont demandés dans la langue de l'interface, ce qui corrige l'ancien affichage « ⵍⵣⵣⴰⵢⴻⵔ الجزائر » pour l'Algérie.
 - Aucune donnée personnelle n'est envoyée à un serveur du projet : favoris, récents et préférences restent dans le `localStorage` du navigateur. Les coordonnées du lieu choisi sont transmises au Worker pour obtenir la météo ; le Worker journalise la route et le statut, pas l'adresse IP.
 
 ## Limites connues
 
 - Les **pays** sont des points GeoNames : la météo affichée est celle de ce point, pas une moyenne du pays.
-- La géolocalisation affiche « Ma position » sans nom de ville (pas de géocodage inverse).
+- Le nom d'une position GPS dépend de Nominatim, non vérifié en réel pendant le développement ; en cas d'échec ou de lieu inconnu, « Ma position » et les coordonnées sont affichées.
 - Les alertes sont calculées à partir des prévisions ; elles ne remplacent pas les vigilances officielles et ne déclenchent aucune notification.
 - Le cache de l'API Cloudflare n'est garanti que sur un domaine personnalisé ; sur `*.workers.dev` le Worker s'appuie sur la mémoire de l'instance (voir [ARCHITECTURE.md](ARCHITECTURE.md)).
 - La limitation de débit de Cloudflare est appliquée par site de Cloudflare et n'est pas strictement exacte.

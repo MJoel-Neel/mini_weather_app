@@ -23,6 +23,8 @@ export interface AppState {
 
   setPlace: (place: Place) => void;
   clearLegacyCity: () => void;
+  /** Complète la position GPS avec le nom du lieu trouvé (géocodage inverse). */
+  enrichGeolocatedPlace: (id: string, info: Pick<Place, 'name' | 'admin1' | 'country' | 'countryCode'>) => void;
   toggleFavorite: (place: Place) => void;
   setLang: (lang: Lang) => void;
   setTheme: (theme: Theme) => void;
@@ -76,6 +78,8 @@ export const useAppStore = create<AppState>()(
 
       setPlace: (place) => set((s) => ({ place, recents: pushRecent(s.recents, place), legacyCity: null })),
       clearLegacyCity: () => set({ legacyCity: null }),
+      enrichGeolocatedPlace: (id, info) =>
+        set((s) => (s.place && s.place.isGeolocated && s.place.id === id ? { place: { ...s.place, ...info } } : {})),
       toggleFavorite: (place) => set((s) => ({ favorites: toggleInList(s.favorites, place) })),
       setLang: (lang) => set({ lang: isLang(lang) ? lang : DEFAULT_LANG }),
       setTheme: (theme) => set({ theme }),

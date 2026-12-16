@@ -13,12 +13,16 @@ export const QUICK_PLACES: Place[] = [
 ];
 
 export function placeTitle(place: Place, myPositionLabel: string): string {
-  return place.isGeolocated || !place.name ? myPositionLabel : place.name;
+  return place.name || myPositionLabel;
 }
 
 export function placeSubtitle(place: Place): string {
-  if (place.isGeolocated) return `${place.latitude.toFixed(2)}, ${place.longitude.toFixed(2)}`;
-  return [place.admin1, place.country].filter((x): x is string => Boolean(x) && x !== place.name).join(', ');
+  const parts = [place.admin1, place.country].filter((x): x is string => Boolean(x) && x !== place.name).join(', ');
+  if (place.isGeolocated) {
+    const coords = `${place.latitude.toFixed(2)}, ${place.longitude.toFixed(2)}`;
+    return parts ? `${parts} · ${coords}` : coords;
+  }
+  return parts;
 }
 
 const inRange = (n: number, min: number, max: number) => Number.isFinite(n) && n >= min && n <= max;
@@ -73,4 +77,21 @@ export function mergePlaceSearch(currentSearch: string, place: Place | null): st
   placeParams.forEach((v, k) => params.set(k, v));
   const out = params.toString();
   return out ? `?${out}` : '';
+}
+
+/** "48.86° N, 2.35° E" */
+export function formatCoordinates(latitude: number, longitude: number): string {
+  const lat = `${Math.abs(latitude).toFixed(2)}° ${latitude >= 0 ? 'N' : 'S'}`;
+  const lon = `${Math.abs(longitude).toFixed(2)}° ${longitude >= 0 ? 'E' : 'W'}`;
+  return `${lat}, ${lon}`;
+}
+
+/** 3600 → "UTC+1", 19800 → "UTC+5:30", -10800 → "UTC−3", 0 → "UTC". */
+export function formatUtcOffset(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds === 0) return 'UTC';
+  const sign = seconds > 0 ? '+' : '−';
+  const abs = Math.abs(seconds);
+  const h = Math.floor(abs / 3600);
+  const m = Math.round((abs % 3600) / 60);
+  return `UTC${sign}${h}${m ? `:${String(m).padStart(2, '0')}` : ''}`;
 }

@@ -8,12 +8,14 @@ import { SettingsDialog } from '@/components/settings/SettingsDialog';
 import { useI18n } from '@/hooks/useI18n';
 import { useTheme } from '@/hooks/useTheme';
 import { usePlaceSync } from '@/hooks/usePlaceSync';
+import { useReverseGeocode } from '@/hooks/useReverseGeocode';
 import { useUiStore } from '@/store/useUiStore';
 
 export function AppShell() {
   const { t, lang } = useI18n();
   useTheme();
   usePlaceSync();
+  useReverseGeocode();
 
   useEffect(() => {
     document.documentElement.lang = lang;

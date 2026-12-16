@@ -30,8 +30,8 @@ export function jsonResponse(body: unknown, status = 200): Response {
 }
 
 /** Installe un faux fetch et renvoie le mock pour inspecter les appels. */
-export function stubFetch(impl: (url: URL) => Response | Promise<Response>) {
-  const mock = vi.fn(async (input: string | URL | Request) => impl(new URL(String(input))));
+export function stubFetch(impl: (url: URL, init?: RequestInit) => Response | Promise<Response>) {
+  const mock = vi.fn(async (input: string | URL | Request, init?: RequestInit) => impl(new URL(String(input)), init));
   vi.stubGlobal('fetch', mock);
   return mock;
 }

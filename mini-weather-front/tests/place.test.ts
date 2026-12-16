@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mergePlaceSearch, placeFromSearch, placeSubtitle, placeToSearch, placeTitle } from '@/lib/place';
+import { formatCoordinates, formatUtcOffset, mergePlaceSearch, placeFromSearch, placeSubtitle, placeToSearch, placeTitle } from '@/lib/place';
 
 describe('lieu et URL', () => {
   it('lit un lieu depuis l\'URL', () => {
@@ -37,5 +37,17 @@ describe('lieu et URL', () => {
     const geo = { id: 'geo:1,2', name: '', latitude: 1, longitude: 2, isGeolocated: true };
     expect(mergePlaceSearch('?p=1,2&n=Test&d=2026-12-18', geo)).toBe('?d=2026-12-18');
     expect(mergePlaceSearch('?p=1,2&n=Test', null)).toBe('');
+  });
+
+  it('affiche le nom trouvé pour une position GPS, sinon « Ma position »', () => {
+    const named = { id: 'geo:1,2', name: 'Montreuil', admin1: 'Île-de-France', country: 'France', latitude: 48.8567, longitude: 2.4412, isGeolocated: true };
+    expect(placeTitle(named, 'Ma position')).toBe('Montreuil');
+    expect(placeSubtitle(named)).toBe('Île-de-France, France · 48.86, 2.44');
+    expect(placeSubtitle({ ...named, name: '', admin1: undefined, country: undefined })).toBe('48.86, 2.44');
+  });
+  it('formate les coordonnées et le décalage horaire', () => {
+    expect(formatCoordinates(48.8567, 2.3522)).toBe('48.86° N, 2.35° E');
+    expect(formatCoordinates(-33.87, -70.5)).toBe('33.87° S, 70.50° W');
+    expect([3600, 19800, -10800, 0, 20700].map(formatUtcOffset)).toEqual(['UTC+1', 'UTC+5:30', 'UTC−3', 'UTC', 'UTC+5:45']);
   });
 });

@@ -14,4 +14,5 @@ export interface Env {
   FORECAST_API_URL?: string;
   GEOCODING_API_URL?: string;
   AIR_QUALITY_API_URL?: string;
+  REVERSE_API_URL?: string;
 }

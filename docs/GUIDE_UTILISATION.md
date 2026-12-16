@@ -6,7 +6,8 @@ Ce guide décrit ce que l'on peut faire dans l'application, telle que livrée.
 
 - Au premier lancement, la page d'accueil propose **Rechercher un lieu**, **Utiliser ma position** et quelques villes (Paris, Alger, Montréal, Dakar, London, New York).
 - **Rechercher** : cliquez sur la loupe de l'en-tête ou tapez `Ctrl + K` (`⌘ + K` sur Mac). Saisissez au moins 2 caractères ; les résultats apparaissent après une courte pause. Les pays sont signalés par le badge « Pays » (ils sont placés au point que GeoNames leur attribue).
-- **Utiliser ma position** : le navigateur demande l'autorisation d'accès à la position. Elle est affichée comme « Ma position » ; elle n'est jamais écrite dans l'adresse de la page.
+- **Utiliser ma position** : le navigateur demande l'autorisation d'accès à la position. L'application retrouve ensuite le nom du lieu (ville, région, pays) et l'affiche avec une petite icône de position ; si aucun nom n'est trouvé, elle reste « Ma position » avec ses coordonnées. La position n'est jamais écrite dans l'adresse de la page.
+- **Carte « Lieu »** (page Aperçu, en bas) : nom, région, pays, coordonnées, altitude, fuseau horaire avec décalage UTC et heure locale du lieu affiché.
 - **Favoris** : l'étoile près du nom du lieu l'ajoute ou le retire des favoris (12 au maximum). Les 6 dernières recherches sont gardées. Favoris et récents sont enregistrés dans votre navigateur uniquement.
 - **Partager** : l'icône « lien » copie l'adresse de la page, qui contient le lieu (`?p=latitude,longitude&n=nom`). Elle n'est pas proposée pour « Ma position ».
 

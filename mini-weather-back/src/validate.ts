@@ -26,6 +26,12 @@ export function parseCoordinates(params: URLSearchParams): { lat: number; lon: n
   return { lat, lon };
 }
 
+export function parseLang(params: URLSearchParams): string {
+  const lang = (params.get('lang') ?? 'en').toLowerCase();
+  if (!LANG.test(lang)) throw bad('Parameter lang must be a 2-letter language code');
+  return lang;
+}
+
 export function parseGeocodeParams(params: URLSearchParams): {
   q: string;
   count: number;

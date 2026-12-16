@@ -1,7 +1,7 @@
 import type { ApiErrorBody, ApiSuccessBody } from '../../shared/api';
 import { corsHeaders, isOriginAllowed, parseAllowedOrigins } from './cors';
 import { HttpError } from './errors';
-import { handleAirQuality, handleGeocode, handleWeather, type HandlerResult } from './handlers';
+import { handleAirQuality, handleGeocode, handleReverse, handleWeather, type HandlerResult } from './handlers';
 import type { Env } from './types';
 
 const SECURITY_HEADERS: Record<string, string> = {
@@ -77,6 +77,7 @@ export async function handle(
       '/api/weather': handleWeather,
       '/api/air-quality': handleAirQuality,
       '/api/geocode': handleGeocode,
+      '/api/reverse': handleReverse,
     } as const;
     const route = routes[url.pathname as keyof typeof routes];
     if (!route) throw new HttpError(404, 'not_found', 'Unknown route');

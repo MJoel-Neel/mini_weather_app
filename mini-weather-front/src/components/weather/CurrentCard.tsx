@@ -33,7 +33,7 @@ export function CurrentCard() {
       <div className="relative p-5 sm:p-8">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-7xl font-semibold leading-none tracking-tighter tabular-nums sm:text-8xl">{temp(current.temperature_2m)}</p>
+            <p className="text-7xl font-semibold leading-none tracking-tighter sm:text-8xl">{temp(current.temperature_2m)}</p>
             <p className="mt-3 text-xl font-medium sm:text-2xl">{wmo(current.weather_code)}</p>
             <p className="mt-1 text-white/75">{t('current.highLow', { max: temp(daily.temperature_2m_max[di]), min: temp(daily.temperature_2m_min[di]) })}</p>
           </div>

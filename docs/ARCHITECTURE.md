@@ -27,9 +27,10 @@ Toutes les routes répondent en JSON. Succès : `{ success: true, data, fetchedA
 | `GET /api/weather` | `lat`, `lon` (−90..90 / −180..180, arrondis à 2 décimales) | 10 min / 6 h | 60 s |
 | `GET /api/air-quality` | `lat`, `lon` | 30 min / 6 h | 300 s |
 | `GET /api/geocode` | `q` (2 à 100 caractères), `lang` (2 lettres, défaut `en`), `count` (1 à 10, défaut 8) | 24 h / 7 j | 3600 s |
+| `GET /api/reverse` | `lat`, `lon`, `lang` (nom du lieu pour des coordonnées, via Nominatim) | 7 j / 30 j | 24 h |
 | `GET /api/health` | — | aucun | aucun |
 
-Codes d'erreur : `bad_request` (400), `not_found` (404), `method_not_allowed` (405), `rate_limited` (429, notre limite), `upstream_rate_limited` (429, quota Open-Meteo, `Retry-After: 60`), `upstream_unavailable` (502), `upstream_timeout` (504, délai de 8 s), `internal` (500).
+Codes d'erreur : `bad_request` (400), `not_found` (404, aussi quand aucun lieu n'est connu pour des coordonnées), `method_not_allowed` (405), `rate_limited` (429, notre limite), `upstream_rate_limited` (429, quota Open-Meteo, `Retry-After: 60`), `upstream_unavailable` (502), `upstream_timeout` (504, délai de 8 s), `internal` (500).
 
 Fichiers de `mini-weather-back/src/` :
 
@@ -37,7 +38,7 @@ Fichiers de `mini-weather-back/src/` :
 | --- | --- |
 | `index.ts` | Routage, CORS, limitation de débit, journaux JSON, erreurs |
 | `handlers.ts` | Une fonction par route avec sa politique de cache |
-| `upstream.ts` | Appels Open-Meteo, délai d'attente, contrôle de la forme des réponses, conversion en `Place` |
+| `upstream.ts` | Appels Open-Meteo et Nominatim (géocodage inverse), délai d'attente, contrôle de la forme des réponses, conversion en `Place` |
 | `cache.ts` | Cache en trois couches (voir ci-dessous) |
 | `cors.ts` | Analyse de `ALLOWED_ORIGINS`, jokers sur l'hôte |
 | `validate.ts` | Validation des paramètres |
